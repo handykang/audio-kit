@@ -4,3 +4,6 @@ export * from "./devices.js";
 export * from "./levelMeter.js";
 export * from "./recorder.js";
 export * from "./session.js";
+export * from "./pcmChunks.js";
+export * from "./pcmRecorder.js";
+export * from "./audioSession.js";
