@@ -49,14 +49,33 @@ function createOfflineContext(sampleRate: number): OfflineAudioContext {
 }
 
 async function toArrayBuffer(input: ArrayBuffer | ArrayBufferView | Blob): Promise<ArrayBuffer> {
-  if (input instanceof ArrayBuffer) return input;
+  // toString works across realms (iframes, jsdom) where instanceof does not.
+  if (Object.prototype.toString.call(input) === "[object ArrayBuffer]") return input as ArrayBuffer;
   if (ArrayBuffer.isView(input)) {
     const copy = new Uint8Array(input.byteLength);
     copy.set(new Uint8Array(input.buffer, input.byteOffset, input.byteLength));
     return copy.buffer;
   }
-  if (input && typeof (input as Blob).arrayBuffer === "function") {
-    return (input as Blob).arrayBuffer();
-  }
+  if (isBlob(input)) return readBlob(input);
   throw new TypeError("input must be an ArrayBuffer, a typed array, a Blob or a File");
+}
+
+function isBlob(value: unknown): value is Blob {
+  return (
+    !!value &&
+    typeof value === "object" &&
+    typeof (value as Blob).size === "number" &&
+    typeof (value as Blob).slice === "function"
+  );
+}
+
+function readBlob(blob: Blob): Promise<ArrayBuffer> {
+  if (typeof blob.arrayBuffer === "function") return blob.arrayBuffer();
+  // Older Safari and some test environments lack Blob.arrayBuffer.
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as ArrayBuffer);
+    reader.onerror = () => reject(reader.error);
+    reader.readAsArrayBuffer(blob);
+  });
 }

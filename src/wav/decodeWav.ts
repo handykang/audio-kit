@@ -85,7 +85,9 @@ function readSample(view: DataView, p: number, bitDepth: number, isFloat: boolea
 }
 
 function toDataView(input: ArrayBuffer | ArrayBufferView): DataView {
-  if (input instanceof ArrayBuffer) return new DataView(input);
+  if (Object.prototype.toString.call(input) === "[object ArrayBuffer]") {
+    return new DataView(input as ArrayBuffer);
+  }
   if (ArrayBuffer.isView(input)) {
     return new DataView(input.buffer, input.byteOffset, input.byteLength);
   }
