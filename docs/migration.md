@@ -1,6 +1,19 @@
 # Upgrading from 0.0.x
 
-0.0.x exported three functions from the package root. In 0.1 the root holds the PCM core, and the old functions moved to `handy-audio-utils/web` as deprecated wrappers. They will be removed in 0.2.
+## New package name
+
+The package was renamed from `handy-audio-utils` to `@handykang/audio-kit` in 0.1.0. Swap the dependency and update import paths:
+
+```bash
+pnpm remove handy-audio-utils
+pnpm add @handykang/audio-kit
+```
+
+`handy-audio-utils` stays on npm at 0.0.5 and gets no more releases.
+
+## Moved functions
+
+0.0.x exported three functions from the package root. In 0.1 the root holds the PCM core, and the old functions moved to `@handykang/audio-kit/web` as deprecated wrappers. They will be removed in 0.2.
 
 | 0.0.x | 0.1 |
 | --- | --- |
@@ -11,8 +24,8 @@
 Convert at the edges with `fromAudioBuffer` and `toAudioBuffer` from `/web`:
 
 ```ts
-import { fromAudioBuffer, toAudioBuffer } from "handy-audio-utils/web";
-import { gain } from "handy-audio-utils";
+import { fromAudioBuffer, toAudioBuffer } from "@handykang/audio-kit/web";
+import { gain } from "@handykang/audio-kit";
 
 const quieter = toAudioBuffer(gain(fromAudioBuffer(buffer), { ratio: 0.5 }));
 ```
