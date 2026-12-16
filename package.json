@@ -2,22 +2,31 @@
   "name": "handy-audio-utils",
   "private": false,
   "version": "0.0.5",
+  "description": "Small, tree-shakable audio utilities for the browser: edit, analyse, encode and record audio.",
+  "license": "MIT",
   "type": "module",
-  "main": "./dist/handy-audio-utils.umd.cjs",
-  "module": "./dist/handy-audio-utils.js",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/handy-audio-utils.js",
-      "require": "./dist/handy-audio-utils.umd.cjs",
-      "default": "./dist/handy-audio-utils.umd.cjs"
-    }
+      "default": "./dist/index.js"
+    },
+    "./wav": {
+      "types": "./dist/wav/index.d.ts",
+      "default": "./dist/wav/index.js"
+    },
+    "./web": {
+      "types": "./dist/web/index.d.ts",
+      "default": "./dist/web/index.js"
+    },
+    "./package.json": "./package.json"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
+    "build": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "test:watch": "vitest --watch",
     "coverage": "vitest run --coverage"

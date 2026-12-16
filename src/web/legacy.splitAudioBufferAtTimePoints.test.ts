@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createDiscreteAudioBuffer } from "../utils/test-utils/createDiscreteAudioBuffer";
-import { splitAudioBufferAtTimePoints } from "./splitAudioBufferAtTimePoints";
+import { createDiscreteAudioBuffer } from "../test-utils/createDiscreteAudioBuffer";
+import { splitAudioBufferAtTimePoints } from "./legacy.js";
 
 describe("splitAudioBufferAtTimePoints", () => {
   describe("Basic Functionality", () => {

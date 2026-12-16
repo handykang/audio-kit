@@ -1,5 +1,5 @@
 class MockAudioBuffer implements AudioBuffer {
-  private _channelData: Float32Array[];
+  private _channelData: Float32Array<ArrayBuffer>[];
   private _sampleRate: number;
   private _length: number;
 
@@ -34,7 +34,7 @@ class MockAudioBuffer implements AudioBuffer {
   }
 
   // Required methods
-  getChannelData(channel: number): Float32Array {
+  getChannelData(channel: number): Float32Array<ArrayBuffer> {
     if (channel >= this.numberOfChannels) {
       throw new Error("Channel index out of bounds");
     }

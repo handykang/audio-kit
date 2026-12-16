@@ -1,26 +1,10 @@
 /// <reference types="vitest/config" />
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+// Vite is only used to run Vitest. The library itself is built with `tsc`
+// (see tsconfig.build.json), one ESM file per module, so bundlers can
+// tree-shake each subpath.
 import { defineConfig } from "vite";
-import dts from "vite-plugin-dts";
-import tsconfigPaths from "vite-tsconfig-paths";
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  plugins: [
-    tsconfigPaths(),
-    dts({ insertTypesEntry: true, rollupTypes: true }),
-  ],
-  build: {
-    lib: {
-      entry: resolve(__dirname, "src/index.ts"),
-      name: "HandyAudioUtils",
-      fileName: "handy-audio-utils",
-    },
-    sourcemap: true,
-    minify: true,
-  },
   test: {
     globals: true,
     environment: "jsdom",
@@ -31,10 +15,8 @@ export default defineConfig({
       exclude: [
         "src/**/*.d.ts",
         "src/**/*.test.{js,ts,jsx,tsx}",
-        "src/**/*.spec.{js,ts,jsx,tsx}",
         "src/**/index.{js,ts,jsx,tsx}",
-        "src/**/*.stories.{js,ts,jsx,tsx}",
-        "src/utils/test-utils/mock",
+        "src/test-utils/**",
       ],
       reporter: ["text", "json-summary"],
       reportsDirectory: "./coverage",

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createTestAudioBuffer } from "../utils/test-utils/createTestAudioBuffer";
-import { adjustAudioBufferVolume } from "./adjustAudioBufferVolume";
+import { createTestAudioBuffer } from "../test-utils/createTestAudioBuffer";
+import { adjustAudioBufferVolume } from "./legacy.js";
 
 describe("adjustAudioBufferVolume", () => {
   describe("Basic Functionality", () => {
